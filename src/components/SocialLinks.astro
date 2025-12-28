@@ -1,0 +1,122 @@
+---
+import { siInstagram, siTiktok, siGmail, siLinkerd } from 'simple-icons';
+
+interface Social {
+  name: string;
+  url: string;
+  icon: string;
+}
+
+interface Props {
+  socials: Social[];
+}
+
+const iconMap: Record<string, string> = {
+  Instagram: siInstagram.svg,
+  TikTok: siTiktok.svg,
+  LinkedIn: siLinkerd.svg,
+  Email: siGmail.svg,
+};
+
+const { socials } = Astro.props;
+---
+
+<div class="social-links animate-fade-in-delay">
+  <p class="text-contessa-700 text-sm mb-4 font-medium text-center">Sígueme en redes</p>
+  <div class="social-grid">
+    {
+      socials.map((social) => (
+        <a
+          href={social.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-icon"
+          aria-label={social.name}
+          title={social.name}
+        >
+          {iconMap[social.name] ? (
+            <span
+              class="social-icon-graphic"
+              aria-hidden="true"
+              set:html={iconMap[social.name]}
+            />
+          ) : (
+            <span class="text-2xl">{social.icon}</span>
+          )}
+        </a>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .social-links {
+    margin-top: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  .social-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(3.75rem, 1fr));
+    justify-items: center;
+    gap: 0.75rem;
+  }
+
+  .social-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    background: #fff6f5;
+    border-radius: 50%;
+    box-shadow: 0 6px 20px rgba(61, 27, 21, 0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-decoration: none;
+    color: #4a1a10;
+  }
+
+  .social-icon:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
+    background: linear-gradient(135deg, #d17662, #e09989);
+    color: white;
+  }
+
+  .social-icon span {
+    transition: filter 0.3s ease;
+  }
+
+  .social-icon-graphic {
+    display: flex;
+  }
+
+  .social-icon-graphic svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .social-icon-graphic svg path,
+  .social-icon-graphic svg circle {
+    fill: currentColor;
+  }
+
+  .animate-fade-in-delay {
+    animation: fade-in 0.8s ease-out 0.6s backwards;
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>

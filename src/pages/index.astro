@@ -1,0 +1,67 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProfileHeader from '../components/ProfileHeader.astro';
+import LinkButton from '../components/LinkButton.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+
+const profileData = {
+  name: 'Marha Scanu',
+  bio: 'Comunicadora y educadora en primera infancia, acompañante perinatal con más de 7 años guiando a familias durante la gestación, nacimiento y puerperio',
+  imageUrl: '/marha.jpg',
+};
+
+const links = [
+  { href: '#', title: 'Acompañamiento', icon: '🤰' },
+  { href: '#', title: 'Plan de nacimiento', icon: '🧭' },
+  { href: '#', title: 'Talleres', icon: '👐' },
+  { href: '#', title: 'Contención postparto', icon: '🌙' },
+  { href: '#', title: 'Recursos y lecturas', icon: '📚' },
+  { href: '#', title: 'Agenda una consulta', icon: '💬' },
+];
+
+const socials = [
+  { name: 'Instagram', url: 'https://instagram.com/maria.ejemplo', icon: '📷' },
+  { name: 'TikTok', url: 'https://tiktok.com/@maria.ejemplo', icon: '🎵' },
+  { name: 'LinkedIn', url: 'https://linkedin.com/in/maria-ejemplo', icon: '💼' },
+  { name: 'Email', url: 'mailto:contacto@ejemplo.com', icon: '✉️' },
+];
+---
+
+<Layout title="Marha Scanu - Acompañamiento perinatal" description="Recursos y acompañamiento para cada etapa gestacional y puerperal">
+  <main class="w-full max-w-3xl space-y-8">
+    <section class="relative overflow-hidden rounded-3xl border border-white/70 bg-white/80 p-6 shadow-[0_18px_45px_rgba(15,23,42,0.15)] backdrop-blur-xl">
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 bg-gradient-to-br from-contessa-50/60 via-contessa-100/40 to-contessa-200/40"
+      ></div>
+      <div class="relative space-y-6">
+        <ProfileHeader
+          name={profileData.name}
+          bio={profileData.bio}
+          imageUrl={profileData.imageUrl}
+        />
+
+        <div class="links-container grid gap-4 sm:grid-cols-2">
+          {
+            links.map((link, index) => (
+              <LinkButton
+                href={link.href}
+                title={link.title}
+                icon={link.icon}
+                delay={index * 100}
+              />
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="rounded-3xl border border-contessa-100 bg-contessa-50/70 p-5 shadow-lg">
+      <SocialLinks socials={socials} />
+    </section>
+
+    <footer class="text-center text-contessa-700 text-sm tracking-wide">
+      <p>by Rodrip13</p>
+    </footer>
+  </main>
+</Layout>

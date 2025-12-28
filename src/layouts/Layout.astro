@@ -1,0 +1,76 @@
+---
+interface Props {
+  title:  string;
+  description?:  string;
+}
+
+const { title, description = "Centro de enlaces - Todos mis links en un solo lugar" } = Astro.props;
+---
+
+<! doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+  </head>
+  <body class="bg-gradient-to-br from-contessa-50 via-contessa-100 to-contessa-200 min-h-screen text-slate-900 antialiased">
+    <div class="page-shell">
+      <slot />
+    </div>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Montserrat', system-ui, sans-serif;
+    min-height: 100vh;
+    background-color: #fdf6f4;
+  }
+
+  .page-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    width: min(100%, 1200px);
+    margin: 0 auto;
+    padding: 1.5rem 1rem 2rem;
+  }
+
+  @media (min-width: 768px) {
+    .page-shell {
+      padding: 2.5rem 1.5rem 3rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body,
+    .page-shell,
+    .social-links,
+    .link-button {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
